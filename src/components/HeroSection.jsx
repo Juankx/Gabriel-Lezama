@@ -48,6 +48,22 @@ const HeroSection = () => {
 
   return (
     <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+      {/* Video Background */}
+      <div className="absolute inset-0 w-full h-full">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/videos/FondoPalmerasVideo.mp4" type="video/mp4" />
+          Tu navegador no soporta videos HTML5.
+        </video>
+        {/* Overlay para mejorar la legibilidad del texto */}
+        <div className="absolute inset-0 bg-black/40 dark:bg-black/60" />
+      </div>
+
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
