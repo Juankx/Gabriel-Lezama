@@ -147,7 +147,7 @@ const Servicios = () => {
 
                 {/* Service Content */}
                 <div className="text-center">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-azul dark:group-hover:text-azul transition-colors duration-200">
                     {service.title}
                   </h3>
                   
@@ -162,7 +162,7 @@ const Servicios = () => {
                         key={index}
                         className="flex items-center justify-center space-x-2 text-sm text-gray-500 dark:text-gray-400"
                       >
-                        <div className="w-1.5 h-1.5 bg-primary-500 rounded-full" />
+                        <div className="w-1.5 h-1.5 bg-azul rounded-full" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -170,7 +170,7 @@ const Servicios = () => {
                 </div>
 
                 {/* Hover Effect Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-accent-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-azul/10 to-verde/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
               </div>
             </motion.div>
           ))}
@@ -184,7 +184,7 @@ const Servicios = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-16"
         >
-          <div className="bg-gradient-to-r from-primary-50 to-accent-50 dark:from-primary-900/20 dark:to-accent-900/20 rounded-3xl p-8 md:p-12">
+          <div className="bg-gradient-to-r from-azul/10 to-verde/10 dark:from-azul/20 dark:to-verde/20 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
               ¿Tienes un proyecto en mente?
             </h3>
@@ -201,7 +201,7 @@ const Servicios = () => {
                   element.scrollIntoView({ behavior: 'smooth' });
                 }
               }}
-              className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-gradient-to-r from-azul to-verde hover:from-azul/90 hover:to-verde/90 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
             >
               Iniciar Proyecto
             </motion.button>

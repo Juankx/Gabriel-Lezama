@@ -63,7 +63,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 font-medium transition-colors duration-200"
+                className="text-gray-700 hover:text-azul dark:text-gray-300 dark:hover:text-azul font-medium transition-colors duration-200"
               >
                 {item.label}
               </motion.button>
@@ -107,7 +107,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left py-2 text-gray-700 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 font-medium transition-colors duration-200"
+                  className="block w-full text-left py-2 text-gray-700 hover:text-azul dark:text-gray-300 dark:hover:text-azul font-medium transition-colors duration-200"
                 >
                   {item.label}
                 </button>

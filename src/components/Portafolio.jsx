@@ -139,8 +139,8 @@ const Portafolio = () => {
               onClick={() => setActiveCategory(category)}
               className={`px-6 py-3 rounded-2xl font-medium transition-all duration-300 ${
                 activeCategory === category
-                  ? 'bg-primary-600 text-white shadow-lg'
-                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-600'
+                  ? 'bg-azul text-white shadow-lg'
+                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-azul/10 dark:hover:bg-gray-600'
               }`}
             >
               {category}
@@ -166,8 +166,8 @@ const Portafolio = () => {
               <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                 {/* Project Image */}
                 <div className="relative overflow-hidden aspect-[4/3]">
-                  <div className="w-full h-full bg-gradient-to-br from-primary-100 to-accent-100 dark:from-primary-900 dark:to-accent-900 flex items-center justify-center">
-                    <span className="text-4xl font-bold text-primary-600 dark:text-primary-400">
+                  <div className="w-full h-full bg-gradient-to-br from-azul/20 to-verde/20 dark:from-azul/30 dark:to-verde/30 flex items-center justify-center">
+                    <span className="text-4xl font-bold text-azul dark:text-azul">
                       {project.id}
                     </span>
                   </div>
@@ -178,14 +178,14 @@ const Portafolio = () => {
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={() => setSelectedProject(project)}
-                      className="p-3 bg-white rounded-full text-gray-900 hover:bg-primary-50 transition-colors duration-200"
+                      className="p-3 bg-white rounded-full text-gray-900 hover:bg-azul/10 transition-colors duration-200"
                     >
                       <Eye className="h-5 w-5" />
                     </motion.button>
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
-                      className="p-3 bg-white rounded-full text-gray-900 hover:bg-primary-50 transition-colors duration-200"
+                      className="p-3 bg-white rounded-full text-gray-900 hover:bg-azul/10 transition-colors duration-200"
                     >
                       <ExternalLink className="h-5 w-5" />
                     </motion.button>
@@ -195,12 +195,12 @@ const Portafolio = () => {
                 {/* Project Info */}
                 <div className="p-6">
                   <div className="mb-3">
-                    <span className="inline-block px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-xs font-medium rounded-full">
+                    <span className="inline-block px-3 py-1 bg-azul/20 dark:bg-azul/30 text-azul dark:text-azul text-xs font-medium rounded-full">
                       {project.category}
                     </span>
                   </div>
                   
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-azul dark:group-hover:text-azul transition-colors duration-200">
                     {project.title}
                   </h3>
                   
@@ -239,8 +239,8 @@ const Portafolio = () => {
               
               <div className="space-y-6">
                 {/* Project Image */}
-                <div className="aspect-video bg-gradient-to-br from-primary-100 to-accent-100 dark:from-primary-900 dark:to-accent-900 rounded-2xl flex items-center justify-center">
-                  <span className="text-6xl font-bold text-primary-600 dark:text-primary-400">
+                <div className="aspect-video bg-gradient-to-br from-azul/20 to-verde/20 dark:from-azul/30 dark:to-verde/30 rounded-2xl flex items-center justify-center">
+                  <span className="text-6xl font-bold text-azul dark:text-azul">
                     {selectedProject.id}
                   </span>
                 </div>
@@ -256,7 +256,7 @@ const Portafolio = () => {
                   
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Categoría</h4>
-                    <span className="inline-block px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-sm font-medium rounded-full">
+                    <span className="inline-block px-3 py-1 bg-azul/20 dark:bg-azul/30 text-azul dark:text-azul text-sm font-medium rounded-full">
                       {selectedProject.category}
                     </span>
                   </div>

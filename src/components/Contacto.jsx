@@ -140,8 +140,8 @@ const Contacto = () => {
             {/* Contact Details */}
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-2xl flex items-center justify-center">
-                  <Mail className="h-6 w-6 text-primary-600 dark:text-primary-400" />
+                <div className="w-12 h-12 bg-azul/20 dark:bg-azul/30 rounded-2xl flex items-center justify-center">
+                  <Mail className="h-6 w-6 text-azul dark:text-azul" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-white">Email</h4>
@@ -150,18 +150,18 @@ const Contacto = () => {
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-accent-100 dark:bg-accent-900 rounded-2xl flex items-center justify-center">
-                  <Phone className="h-6 w-6 text-accent-600 dark:text-accent-400" />
+                <div className="w-12 h-12 bg-verde/20 dark:bg-verde/30 rounded-2xl flex items-center justify-center">
+                  <Phone className="h-6 w-6 text-verde dark:text-verde" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-white">Teléfono</h4>
-                  <p className="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
+                  <p className="text-gray-600 dark:text-gray-400">+593 95 889 6356</p>
                 </div>
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-2xl flex items-center justify-center">
-                  <MapPin className="h-6 w-6 text-primary-600 dark:text-primary-400" />
+                <div className="w-12 h-12 bg-naranja/20 dark:bg-naranja/30 rounded-2xl flex items-center justify-center">
+                  <MapPin className="h-6 w-6 text-naranja dark:text-naranja" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-white">Ubicación</h4>
@@ -227,7 +227,7 @@ const Contacto = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-azul focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200"
                       placeholder="Tu nombre completo"
                     />
                   </div>
@@ -243,7 +243,7 @@ const Contacto = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-azul focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200"
                       placeholder="tu@email.com"
                     />
                   </div>
@@ -267,7 +267,7 @@ const Contacto = () => {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-semibold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-gradient-to-r from-azul to-verde hover:from-azul/90 hover:to-verde/90 text-white font-semibold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <div className="flex items-center justify-center space-x-2">

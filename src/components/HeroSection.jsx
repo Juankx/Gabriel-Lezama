@@ -54,13 +54,13 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 0.1, scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          className="absolute -top-40 -right-40 w-80 h-80 bg-primary-200 rounded-full blur-3xl dark:bg-primary-800"
+          className="absolute -top-40 -right-40 w-80 h-80 bg-azul/20 rounded-full blur-3xl dark:bg-azul/30"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 0.1, scale: 1 }}
           transition={{ duration: 1.5, delay: 0.3, ease: "easeOut" }}
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-200 rounded-full blur-3xl dark:bg-accent-800"
+          className="absolute -bottom-40 -left-40 w-80 h-80 bg-verde/20 rounded-full blur-3xl dark:bg-verde/30"
         />
       </div>
 
@@ -86,9 +86,9 @@ const HeroSection = () => {
             variants={itemVariants}
             className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            Diseñador gráfico especializado en <span className="font-semibold text-primary-600 dark:text-primary-400">branding</span>, 
-            <span className="font-semibold text-accent-600 dark:text-accent-400"> ilustración</span> y 
-            <span className="font-semibold text-primary-600 dark:text-primary-400"> diseño digital</span>
+            Diseñador gráfico especializado en <span className="font-semibold text-azul dark:text-azul">branding</span>, 
+            <span className="font-semibold text-verde dark:text-verde"> ilustración</span> y 
+            <span className="font-semibold text-naranja dark:text-naranja"> diseño digital</span>
           </motion.p>
 
           {/* CTA Button */}
@@ -99,7 +99,7 @@ const HeroSection = () => {
             <Button
               size="lg"
               onClick={scrollToPortfolio}
-              className="text-lg px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+              className="text-lg px-8 py-4 bg-gradient-to-r from-azul to-verde hover:from-azul/90 hover:to-verde/90 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
             >
               Ver Portafolio
               <ArrowDown className="ml-2 h-5 w-5" />
@@ -116,7 +116,7 @@ const HeroSection = () => {
               className="flex flex-col items-center space-y-2"
             >
               <div className="p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
-                <Palette className="h-8 w-8 text-primary-600" />
+                <Palette className="h-8 w-8 text-azul" />
               </div>
               <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Branding</span>
             </motion.div>
@@ -126,7 +126,7 @@ const HeroSection = () => {
               className="flex flex-col items-center space-y-2"
             >
               <div className="p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
-                <Brush className="h-8 w-8 text-accent-600" />
+                <Brush className="h-8 w-8 text-verde" />
               </div>
               <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Ilustración</span>
             </motion.div>
@@ -136,7 +136,7 @@ const HeroSection = () => {
               className="flex flex-col items-center space-y-2"
             >
               <div className="p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
-                <Monitor className="h-8 w-8 text-primary-600" />
+                <Monitor className="h-8 w-8 text-naranja" />
               </div>
               <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Digital</span>
             </motion.div>

@@ -13,14 +13,14 @@ import {
 
 const SobreMi = () => {
   const tools = [
-    { name: 'Photoshop', icon: Palette, color: 'text-blue-600' },
-    { name: 'Illustrator', icon: PenTool, color: 'text-orange-600' },
-    { name: 'Figma', icon: Monitor, color: 'text-purple-600' },
-    { name: 'Adobe XD', icon: Smartphone, color: 'text-pink-600' },
-    { name: 'Sketch', icon: Camera, color: 'text-yellow-600' },
-    { name: 'InDesign', icon: FileText, color: 'text-red-600' },
-    { name: 'After Effects', icon: Video, color: 'text-purple-500' },
-    { name: 'Premiere', icon: Music, color: 'text-blue-500' },
+    { name: 'Photoshop', icon: Palette, color: 'text-azul' },
+    { name: 'Illustrator', icon: PenTool, color: 'text-naranja' },
+    { name: 'Figma', icon: Monitor, color: 'text-moradoOscuro' },
+    { name: 'Adobe XD', icon: Smartphone, color: 'text-moradoClaro' },
+    { name: 'Sketch', icon: Camera, color: 'text-amarillo' },
+    { name: 'InDesign', icon: FileText, color: 'text-verde' },
+    { name: 'After Effects', icon: Video, color: 'text-amarillo2' },
+    { name: 'Premiere', icon: Music, color: 'text-azul' },
   ];
 
   const containerVariants = {
@@ -77,13 +77,13 @@ const SobreMi = () => {
                 className="w-64 h-64 mx-auto lg:mx-0 relative"
               >
                 {/* Placeholder for profile photo */}
-                <div className="w-full h-full bg-gradient-to-br from-primary-400 to-accent-400 rounded-full flex items-center justify-center shadow-2xl">
+                <div className="w-full h-full bg-gradient-to-br from-azul to-verde rounded-full flex items-center justify-center shadow-2xl">
                   <span className="text-6xl font-bold text-white">G</span>
                 </div>
                 
                 {/* Decorative elements */}
-                <div className="absolute -top-4 -right-4 w-8 h-8 bg-accent-500 rounded-full animate-pulse" />
-                <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
+                <div className="absolute -top-4 -right-4 w-8 h-8 bg-verde rounded-full animate-pulse" />
+                <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-azul rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
               </motion.div>
             </div>
 
