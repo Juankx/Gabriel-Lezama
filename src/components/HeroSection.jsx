@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from './ui/button';
-import { ArrowDown, Palette, Brush, Monitor } from 'lucide-react';
+import { ArrowDown, Palette, FileText, Printer } from 'lucide-react';
 
 const HeroSection = () => {
   const scrollToPortfolio = () => {
@@ -102,9 +102,9 @@ const HeroSection = () => {
             variants={itemVariants}
             className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            Diseñador gráfico especializado en <span className="font-semibold text-azul dark:text-azul">branding</span>, 
-            <span className="font-semibold text-verde dark:text-verde"> ilustración</span> y 
-            <span className="font-semibold text-naranja dark:text-naranja"> diseño digital</span>
+            Diseñador gráfico especializado en <span className="font-semibold text-azul dark:text-azul">diseño para impresión</span>, 
+            <span className="font-semibold text-verde dark:text-verde"> folletos</span> y 
+            <span className="font-semibold text-naranja dark:text-naranja"> material publicitario</span>
           </motion.p>
 
           {/* CTA Button */}
@@ -142,9 +142,9 @@ const HeroSection = () => {
               className="flex flex-col items-center space-y-2"
             >
               <div className="p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
-                <Brush className="h-8 w-8 text-verde" />
+                <FileText className="h-8 w-8 text-verde" />
               </div>
-              <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Ilustración</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Folletos</span>
             </motion.div>
 
             <motion.div
@@ -152,9 +152,9 @@ const HeroSection = () => {
               className="flex flex-col items-center space-y-2"
             >
               <div className="p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
-                <Monitor className="h-8 w-8 text-naranja" />
+                <Printer className="h-8 w-8 text-naranja" />
               </div>
-              <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Digital</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Impresión</span>
             </motion.div>
           </motion.div>
         </motion.div>

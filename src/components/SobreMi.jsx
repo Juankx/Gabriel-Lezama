@@ -3,24 +3,18 @@ import { motion } from 'framer-motion';
 import { 
   Palette, 
   PenTool, 
-  Monitor, 
-  Smartphone, 
-  Camera, 
   FileText,
-  Video,
-  Music
+  Layers,
+  Printer
 } from 'lucide-react';
 
 const SobreMi = () => {
   const tools = [
     { name: 'Photoshop', icon: Palette, color: 'text-azul' },
     { name: 'Illustrator', icon: PenTool, color: 'text-naranja' },
-    { name: 'Figma', icon: Monitor, color: 'text-moradoOscuro' },
-    { name: 'Adobe XD', icon: Smartphone, color: 'text-moradoClaro' },
-    { name: 'Sketch', icon: Camera, color: 'text-amarillo' },
     { name: 'InDesign', icon: FileText, color: 'text-verde' },
-    { name: 'After Effects', icon: Video, color: 'text-amarillo2' },
-    { name: 'Premiere', icon: Music, color: 'text-azul' },
+    { name: 'Acrobat', icon: Layers, color: 'text-moradoOscuro' },
+    { name: 'Pre-prensa', icon: Printer, color: 'text-amarillo' },
   ];
 
   const containerVariants = {
@@ -100,18 +94,18 @@ const SobreMi = () => {
               className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed"
             >
               Soy un diseñador gráfico apasionado con más de 5 años de experiencia creando 
-              identidades visuales únicas y memorables. Mi enfoque combina creatividad, 
-              funcionalidad y atención al detalle para entregar soluciones que no solo 
-              se ven bien, sino que también comunican efectivamente el mensaje de la marca.
+              material impreso de alta calidad. Mi enfoque combina creatividad, 
+              funcionalidad y atención al detalle para entregar piezas que no solo 
+              se ven bien en pantalla, sino que también lucen impecables en la imprenta.
             </motion.p>
 
             <motion.p
               variants={itemVariants}
               className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed"
             >
-              Me especializo en branding corporativo, diseño de packaging, ilustración 
-              digital y diseño web. Cada proyecto es una oportunidad para innovar y 
-              crear algo extraordinario que conecte con la audiencia objetivo.
+              Me especializo en folletos, catálogos, tarjetas de presentación, flyers, 
+              empaques y todo tipo de material publicitario para impresión. Cada proyecto 
+              es una oportunidad para crear piezas tangibles que conecten con la audiencia.
             </motion.p>
           </motion.div>
 
@@ -151,9 +145,9 @@ const SobreMi = () => {
                   'Tipografía',
                   'Composición',
                   'Teoría del Color',
-                  'Diseño Responsivo',
-                  'Animación 2D',
-                  'Fotografía',
+                  'Maquetación',
+                  'Pre-prensa',
+                  'Sangrado y Márgenes',
                   'Gestión de Proyectos',
                   'Comunicación Visual'
                 ].map((skill, index) => (

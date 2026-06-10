@@ -9,71 +9,71 @@ const Portafolio = () => {
   const projects = [
     {
       id: 1,
-      title: 'Branding Corporativo - TechCorp',
-      category: 'Branding',
-      description: 'Identidad visual completa para empresa de tecnología, incluyendo logo, paleta de colores y aplicaciones.',
-      image: '/api/placeholder/400/300',
-      tags: ['Logo Design', 'Brand Identity', 'Corporate Design']
+      title: 'Folleto Corporativo - TechCorp',
+      category: 'Folletos',
+      description: 'Tríptico informativo para empresa de tecnología con diseño limpio y jerarquía visual clara.',
+      image: '/projects/01-folleto-techcorp.png',
+      tags: ['Tríptico', 'Corporativo', 'Impresión']
     },
     {
       id: 2,
-      title: 'Packaging - EcoFood',
-      category: 'Packaging',
-      description: 'Diseño de empaques sostenibles para línea de productos orgánicos con enfoque eco-friendly.',
-      image: '/api/placeholder/400/300',
-      tags: ['Packaging', 'Sustainable Design', 'Food Industry']
+      title: 'Empaque - EcoFood',
+      category: 'Empaque',
+      description: 'Diseño de etiquetas y empaques para línea de productos orgánicos con enfoque eco-friendly.',
+      image: '/projects/02-empaque-ecofood.png',
+      tags: ['Etiquetas', 'Packaging', 'Alimentos']
     },
     {
       id: 3,
-      title: 'Ilustración Digital - Fantasy Series',
-      category: 'Ilustración',
-      description: 'Serie de ilustraciones digitales para libro de fantasía con estilo único y atmosférico.',
-      image: '/api/placeholder/400/300',
-      tags: ['Digital Art', 'Fantasy', 'Book Illustration']
+      title: 'Catálogo de Productos - ModaStyle',
+      category: 'Editorial',
+      description: 'Catálogo impreso de 24 páginas para colección de temporada con maquetación editorial.',
+      image: '/projects/03-catalogo-modastyle.png',
+      tags: ['Catálogo', 'Editorial', 'Moda']
     },
     {
       id: 4,
-      title: 'Web Design - StartupHub',
-      category: 'Web Design',
-      description: 'Diseño de sitio web moderno y responsivo para plataforma de startups con UX optimizado.',
-      image: '/api/placeholder/400/300',
-      tags: ['Web Design', 'UX/UI', 'Responsive']
+      title: 'Tarjetas y Papelería - StartupHub',
+      category: 'Branding',
+      description: 'Kit de papelería corporativa: tarjetas de presentación, sobres y carpeta institucional.',
+      image: '/projects/04-papeleria-startuphub.png',
+      tags: ['Tarjetas', 'Papelería', 'Branding']
     },
     {
       id: 5,
-      title: 'Social Media - Fashion Brand',
-      category: 'Marketing',
-      description: 'Campaña completa de redes sociales para marca de moda con contenido visual atractivo.',
-      image: '/api/placeholder/400/300',
-      tags: ['Social Media', 'Fashion', 'Content Creation']
+      title: 'Flyers Promocionales - Fashion Brand',
+      category: 'Publicidad',
+      description: 'Serie de flyers y volantes para campaña de temporada con diseño impactante.',
+      image: '/projects/05-flyers-fashion-brand.png',
+      tags: ['Flyers', 'Volantes', 'Promoción']
     },
     {
       id: 6,
-      title: 'Print Design - Magazine Layout',
+      title: 'Revista - Design Quarterly',
       category: 'Editorial',
-      description: 'Diseño editorial para revista de diseño con tipografía creativa y composición innovadora.',
-      image: '/api/placeholder/400/300',
-      tags: ['Editorial', 'Typography', 'Layout Design']
+      description: 'Diseño editorial para revista trimestral con tipografía creativa y composición innovadora.',
+      image: '/projects/06-revista-design-quarterly.png',
+      tags: ['Revista', 'Tipografía', 'Maquetación']
     },
     {
       id: 7,
-      title: 'App UI - Fitness Tracker',
-      category: 'App Design',
-      description: 'Interfaz de usuario para aplicación de fitness con diseño intuitivo y atractivo.',
-      image: '/api/placeholder/400/300',
-      tags: ['App Design', 'UI/UX', 'Mobile First']
+      title: 'Menú de Restaurante - La Cocina',
+      category: 'Menús',
+      description: 'Menú impreso para restaurante con diseño elegante y fácil lectura para el comensal.',
+      image: '/projects/07-menu-la-cocina.png',
+      tags: ['Menú', 'Restaurante', 'Impresión']
     },
     {
       id: 8,
-      title: 'Poster Design - Music Festival',
+      title: 'Poster - Festival de Música',
       category: 'Eventos',
       description: 'Cartel promocional para festival de música con diseño impactante y tipografía dinámica.',
-      image: '/api/placeholder/400/300',
-      tags: ['Poster Design', 'Events', 'Typography']
+      image: '/projects/08-poster-festival-musica.png',
+      tags: ['Poster', 'Eventos', 'Tipografía']
     }
   ];
 
-  const categories = ['Todos', 'Branding', 'Packaging', 'Ilustración', 'Web Design', 'Marketing', 'Editorial', 'App Design', 'Eventos'];
+  const categories = ['Todos', 'Folletos', 'Branding', 'Editorial', 'Publicidad', 'Empaque', 'Menús', 'Eventos'];
   const [activeCategory, setActiveCategory] = useState('Todos');
 
   const filteredProjects = activeCategory === 'Todos' 
@@ -118,8 +118,8 @@ const Portafolio = () => {
             Mi <span className="text-gradient">Portafolio</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Una selección de mis mejores trabajos que demuestran mi pasión por el diseño 
-            y mi capacidad para crear soluciones visuales impactantes.
+            Una selección de mis mejores trabajos de diseño para impresión: folletos, 
+            catálogos, branding y material publicitario.
           </p>
         </motion.div>
 
@@ -166,11 +166,12 @@ const Portafolio = () => {
               <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                 {/* Project Image */}
                 <div className="relative overflow-hidden aspect-[4/3]">
-                  <div className="w-full h-full bg-gradient-to-br from-azul/20 to-verde/20 dark:from-azul/30 dark:to-verde/30 flex items-center justify-center">
-                    <span className="text-4xl font-bold text-azul dark:text-azul">
-                      {project.id}
-                    </span>
-                  </div>
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
                   
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
@@ -239,10 +240,12 @@ const Portafolio = () => {
               
               <div className="space-y-6">
                 {/* Project Image */}
-                <div className="aspect-video bg-gradient-to-br from-azul/20 to-verde/20 dark:from-azul/30 dark:to-verde/30 rounded-2xl flex items-center justify-center">
-                  <span className="text-6xl font-bold text-azul dark:text-azul">
-                    {selectedProject.id}
-                  </span>
+                <div className="rounded-2xl overflow-hidden">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full h-auto object-contain max-h-[60vh] mx-auto"
+                  />
                 </div>
                 
                 {/* Project Details */}
@@ -262,7 +265,7 @@ const Portafolio = () => {
                   </div>
                   
                   <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Tecnologías</h4>
+                    <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Detalles</h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedProject.tags.map((tag) => (
                         <span

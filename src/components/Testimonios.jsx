@@ -12,7 +12,7 @@ const Testimonios = () => {
       company: 'CEO, TechStartup',
       avatar: 'MG',
       rating: 5,
-      text: 'Gabriel transformó completamente la identidad visual de nuestra startup. Su trabajo en branding fue excepcional y nos ayudó a destacar en un mercado muy competitivo. El resultado superó todas nuestras expectativas.',
+      text: 'Gabriel diseñó nuestro folleto corporativo y la papelería de la empresa. El material impreso quedó impecable y la imprenta no tuvo ningún problema con los archivos. Muy profesional.',
       color: 'from-blue-500 to-blue-600'
     },
     {
@@ -21,7 +21,7 @@ const Testimonios = () => {
       company: 'Director de Marketing, EcoFood',
       avatar: 'CR',
       rating: 5,
-      text: 'El diseño de packaging que creó Gabriel para nuestra línea de productos orgánicos fue increíble. No solo se ve profesional, sino que también comunica perfectamente nuestros valores de sostenibilidad.',
+      text: 'Las etiquetas y empaques que creó Gabriel para nuestra línea de productos orgánicos se ven increíbles en el punto de venta. Comunican perfectamente nuestros valores de sostenibilidad.',
       color: 'from-green-500 to-green-600'
     },
     {
@@ -30,25 +30,25 @@ const Testimonios = () => {
       company: 'Fundadora, FashionBrand',
       avatar: 'AM',
       rating: 5,
-      text: 'La campaña de redes sociales que diseñó Gabriel fue un éxito total. Su creatividad y atención al detalle se reflejaron en un aumento significativo de engagement y conversiones.',
+      text: 'El catálogo de temporada que diseñó Gabriel fue un éxito total. La maquetación, tipografía y calidad de impresión superaron nuestras expectativas. Lo recomiendo sin dudarlo.',
       color: 'from-purple-500 to-purple-600'
     },
     {
       id: 4,
       name: 'Luis Fernández',
-      company: 'CEO, DesignStudio',
+      company: 'Dueño, Restaurante La Cocina',
       avatar: 'LF',
       rating: 5,
-      text: 'He trabajado con muchos diseñadores, pero Gabriel destaca por su profesionalismo, creatividad y capacidad para entender exactamente lo que necesita el cliente. Altamente recomendado.',
+      text: 'Nuestro menú impreso quedó elegante y fácil de leer. Gabriel entendió exactamente la imagen que queríamos transmitir. Los clientes siempre elogian el diseño.',
       color: 'from-orange-500 to-orange-600'
     },
     {
       id: 5,
       name: 'Sofia Herrera',
-      company: 'Product Manager, AppCorp',
+      company: 'Organizadora, Festival Sonoro',
       avatar: 'SH',
       rating: 5,
-      text: 'El diseño de la interfaz de usuario que creó Gabriel para nuestra aplicación fue intuitivo y atractivo. Los usuarios nos han dado excelentes comentarios sobre la experiencia de usuario.',
+      text: 'Los posters y flyers para nuestro festival de música fueron impactantes. Gabriel manejó perfectamente los plazos de impresión y entregó archivos listos para producción.',
       color: 'from-pink-500 to-pink-600'
     }
   ];
@@ -217,7 +217,7 @@ const Testimonios = () => {
             { number: '50+', label: 'Proyectos Completados' },
             { number: '100%', label: 'Clientes Satisfechos' },
             { number: '5+', label: 'Años de Experiencia' },
-            { number: '24/7', label: 'Soporte Disponible' }
+            { number: '100%', label: 'Archivos Listos para Imprimir' }
           ].map((stat, index) => (
             <motion.div
               key={index}

@@ -260,7 +260,7 @@ const Contacto = () => {
                       required
                       rows={5}
                       className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200 resize-none"
-                      placeholder="Cuéntame sobre tu proyecto..."
+                      placeholder="Cuéntame sobre tu folleto, catálogo o material impreso..."
                     />
                   </div>
 

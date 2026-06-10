@@ -2,80 +2,80 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Palette, 
-  Globe, 
-  Brush, 
+  FileText, 
   Megaphone, 
-  Smartphone, 
   BookOpen,
-  Camera,
-  Layers
+  Layers,
+  Printer,
+  CreditCard,
+  Calendar
 } from 'lucide-react';
 
 const Servicios = () => {
   const services = [
     {
       id: 1,
-      title: 'Branding Corporativo',
-      description: 'Creación de identidades visuales completas que reflejen la esencia y valores de tu marca.',
-      icon: Palette,
+      title: 'Folletos y Brochures',
+      description: 'Diseño de folletos, dípticos y trípticos informativos con composición clara y atractiva.',
+      icon: FileText,
       color: 'from-blue-500 to-blue-600',
-      features: ['Logo Design', 'Paleta de Colores', 'Manual de Marca', 'Aplicaciones']
+      features: ['Dípticos y Trípticos', 'Folletos Informativos', 'Catálogos Cortos', 'Archivos Listos para Imprimir']
     },
     {
       id: 2,
-      title: 'Diseño Web',
-      description: 'Sitios web modernos, responsivos y optimizados para conversión con UX excepcional.',
-      icon: Globe,
+      title: 'Branding Impreso',
+      description: 'Identidad visual aplicada a material impreso: tarjetas, papelería y señalética corporativa.',
+      icon: Palette,
       color: 'from-green-500 to-green-600',
-      features: ['Diseño Responsivo', 'UX/UI', 'Optimización SEO', 'Mantenimiento']
+      features: ['Tarjetas de Presentación', 'Papelería Corporativa', 'Sobres y Carpetas', 'Manual de Marca']
     },
     {
       id: 3,
-      title: 'Ilustración Digital',
-      description: 'Ilustraciones únicas y personalizadas para cualquier proyecto o campaña.',
-      icon: Brush,
+      title: 'Material Publicitario',
+      description: 'Flyers, posters, banners y piezas promocionales para campañas y eventos.',
+      icon: Megaphone,
       color: 'from-purple-500 to-purple-600',
-      features: ['Ilustración Personalizada', 'Estilos Únicos', 'Formatos Múltiples', 'Derechos Completos']
+      features: ['Flyers', 'Posters', 'Banners', 'Volantes']
     },
     {
       id: 4,
-      title: 'Marketing Visual',
-      description: 'Contenido visual atractivo para redes sociales, publicidad y campañas de marketing.',
-      icon: Megaphone,
+      title: 'Diseño Editorial',
+      description: 'Maquetación de revistas, catálogos, libros y publicaciones impresas profesionales.',
+      icon: BookOpen,
       color: 'from-red-500 to-red-600',
-      features: ['Redes Sociales', 'Publicidad', 'Banners', 'Infografías']
+      features: ['Revistas', 'Catálogos', 'Libros', 'Informes']
     },
     {
       id: 5,
-      title: 'App Design',
-      description: 'Interfaces de usuario intuitivas y atractivas para aplicaciones móviles y web.',
-      icon: Smartphone,
+      title: 'Empaque y Etiquetas',
+      description: 'Diseño de empaques, etiquetas y stickers que destaquen en el punto de venta.',
+      icon: Layers,
       color: 'from-indigo-500 to-indigo-600',
-      features: ['UI/UX Design', 'Prototipado', 'Design Systems', 'Testing']
+      features: ['Cajas y Bolsas', 'Etiquetas de Producto', 'Stickers', 'Packaging']
     },
     {
       id: 6,
-      title: 'Diseño Editorial',
-      description: 'Diseño de publicaciones, revistas, catálogos y material impreso profesional.',
-      icon: BookOpen,
+      title: 'Invitaciones y Eventos',
+      description: 'Piezas impresas para bodas, conferencias, lanzamientos y celebraciones especiales.',
+      icon: Calendar,
       color: 'from-yellow-500 to-yellow-600',
-      features: ['Layout Design', 'Tipografía', 'Maquetación', 'Pre-prensa']
+      features: ['Invitaciones', 'Programas', 'Credenciales', 'Menús de Evento']
     },
     {
       id: 7,
-      title: 'Fotografía & Edición',
-      description: 'Fotografía profesional y edición de imágenes para proyectos de diseño.',
-      icon: Camera,
+      title: 'Menús y Señalética',
+      description: 'Menús para restaurantes, carteles informativos y material de señalización impresa.',
+      icon: CreditCard,
       color: 'from-pink-500 to-pink-600',
-      features: ['Fotografía Producto', 'Retoque Digital', 'Composición', 'Optimización']
+      features: ['Menús de Restaurante', 'Carteles', 'Señalética', 'Display de Punto de Venta']
     },
     {
       id: 8,
-      title: 'Packaging Design',
-      description: 'Diseño de empaques atractivos y funcionales que destaquen en el punto de venta.',
-      icon: Layers,
+      title: 'Pre-prensa',
+      description: 'Preparación de archivos finales optimizados para imprenta con los estándares correctos.',
+      icon: Printer,
       color: 'from-orange-500 to-orange-600',
-      features: ['Diseño 3D', 'Materiales', 'Producción', 'Sostenibilidad']
+      features: ['Archivos PDF/X', 'Sangrado y Márgenes', 'Perfiles de Color', 'Revisión Final']
     }
   ];
 
@@ -117,8 +117,8 @@ const Servicios = () => {
             Mis <span className="text-gradient">Servicios</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Ofrezco una amplia gama de servicios de diseño gráfico para ayudar a tu marca 
-            a destacar y conectarse con tu audiencia de manera efectiva.
+            Ofrezco servicios de diseño gráfico enfocados en impresión para que tu marca 
+            destaque con material tangible y profesional.
           </p>
         </motion.div>
 

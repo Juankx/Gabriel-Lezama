@@ -94,9 +94,8 @@ const Footer = () => {
                   GABRIEL
                 </h3>
                 <p className="text-gray-300 leading-relaxed max-w-md">
-                  Diseñador gráfico apasionado por crear identidades visuales únicas 
-                  y memorables. Transformando ideas en diseños impactantes que conectan 
-                  con la audiencia.
+                  Diseñador gráfico especializado en material impreso: folletos, catálogos, 
+                  branding y publicidad. Transformando ideas en piezas tangibles de alta calidad.
                 </p>
               </div>
 
@@ -144,7 +143,7 @@ const Footer = () => {
               </h4>
               <div className="space-y-3 text-gray-300">
                 <p>gabriel@disenador.com</p>
-                <p>+1 (555) 123-4567</p>
+                <p>+593 95 889 6356</p>
                 <p>Quito, Ecuador</p>
               </div>
             </motion.div>
@@ -160,8 +159,8 @@ const Footer = () => {
                 ¿Quieres estar al día?
               </h4>
               <p className="text-gray-300 mb-6 max-w-md mx-auto">
-                Suscríbete a mi newsletter para recibir las últimas noticias, 
-                consejos de diseño y ofertas especiales.
+                Suscríbete a mi newsletter para recibir novedades, 
+                consejos de diseño para impresión y ofertas especiales.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                 <input
