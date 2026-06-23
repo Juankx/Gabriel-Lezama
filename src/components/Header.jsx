@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { Button } from './ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { useContent } from '../context/ContentContext';
 
 const Header = ({ darkMode, toggleDarkMode }) => {
+  const { content } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -52,7 +53,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             className="text-2xl font-bold font-display text-gradient cursor-pointer"
             onClick={() => scrollToSection('inicio')}
           >
-            GABRIEL
+            {content.site.brandName}
           </motion.div>
 
           {/* Desktop Navigation */}

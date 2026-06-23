@@ -1,148 +1,55 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 const Testimonios = () => {
+  const { content } = useContent();
+  const { testimonios } = content;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const testimonials = [
-    {
-      id: 1,
-      name: 'María González',
-      company: 'CEO, TechStartup',
-      avatar: 'MG',
-      rating: 5,
-      text: 'Gabriel diseñó nuestro folleto corporativo y la papelería de la empresa. El material impreso quedó impecable y la imprenta no tuvo ningún problema con los archivos. Muy profesional.',
-      color: 'from-blue-500 to-blue-600'
-    },
-    {
-      id: 2,
-      name: 'Carlos Rodríguez',
-      company: 'Director de Marketing, EcoFood',
-      avatar: 'CR',
-      rating: 5,
-      text: 'Las etiquetas y empaques que creó Gabriel para nuestra línea de productos orgánicos se ven increíbles en el punto de venta. Comunican perfectamente nuestros valores de sostenibilidad.',
-      color: 'from-green-500 to-green-600'
-    },
-    {
-      id: 3,
-      name: 'Ana Martínez',
-      company: 'Fundadora, FashionBrand',
-      avatar: 'AM',
-      rating: 5,
-      text: 'El catálogo de temporada que diseñó Gabriel fue un éxito total. La maquetación, tipografía y calidad de impresión superaron nuestras expectativas. Lo recomiendo sin dudarlo.',
-      color: 'from-purple-500 to-purple-600'
-    },
-    {
-      id: 4,
-      name: 'Luis Fernández',
-      company: 'Dueño, Restaurante La Cocina',
-      avatar: 'LF',
-      rating: 5,
-      text: 'Nuestro menú impreso quedó elegante y fácil de leer. Gabriel entendió exactamente la imagen que queríamos transmitir. Los clientes siempre elogian el diseño.',
-      color: 'from-orange-500 to-orange-600'
-    },
-    {
-      id: 5,
-      name: 'Sofia Herrera',
-      company: 'Organizadora, Festival Sonoro',
-      avatar: 'SH',
-      rating: 5,
-      text: 'Los posters y flyers para nuestro festival de música fueron impactantes. Gabriel manejó perfectamente los plazos de impresión y entregó archivos listos para producción.',
-      color: 'from-pink-500 to-pink-600'
-    }
-  ];
-
   useEffect(() => {
+    if (!testimonios.items.length) return undefined;
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      setCurrentIndex((prev) => (prev + 1) % testimonios.items.length);
     }, 5000);
-
     return () => clearInterval(timer);
-  }, [testimonials.length]);
+  }, [testimonios.items.length]);
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+  if (!testimonios.items.length) return null;
 
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const goToTestimonial = (index) => {
-    setCurrentIndex(index);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
+  const current = testimonios.items[currentIndex];
 
   return (
     <section className="section-padding bg-gray-50 dark:bg-gray-800">
       <div className="container-custom">
-        {/* Section Header */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-4xl md:text-5xl font-bold font-display mb-6 text-gray-900 dark:text-white"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold font-display mb-6 text-gray-900 dark:text-white">
             Lo que dicen mis <span className="text-gradient">Clientes</span>
-          </motion.h2>
-          <motion.p
-            variants={itemVariants}
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
-          >
-            Testimonios de clientes satisfechos que han confiado en mi trabajo 
-            para llevar sus proyectos al siguiente nivel.
-          </motion.p>
+          </h2>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{testimonios.subtitle}</p>
         </motion.div>
 
-        {/* Testimonials Carousel */}
-        <motion.div
-          variants={itemVariants}
-          className="relative max-w-4xl mx-auto"
-        >
-          {/* Navigation Arrows */}
+        <div className="relative max-w-4xl mx-auto">
           <button
-            onClick={prevTestimonial}
+            onClick={() => setCurrentIndex((prev) => (prev - 1 + testimonios.items.length) % testimonios.items.length)}
             className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-azul dark:hover:text-azul"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
 
           <button
-            onClick={nextTestimonial}
+            onClick={() => setCurrentIndex((prev) => (prev + 1) % testimonios.items.length)}
             className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-azul dark:hover:text-azul"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
 
-          {/* Testimonial Content */}
           <div className="relative overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
@@ -150,41 +57,30 @@ const Testimonios = () => {
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -100 }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
+                transition={{ duration: 0.5, ease: 'easeInOut' }}
                 className="text-center"
               >
                 <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-12 shadow-2xl">
-                  {/* Quote Icon */}
                   <div className="mb-6">
-                    <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-r ${testimonials[currentIndex].color} flex items-center justify-center shadow-lg`}>
+                    <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-r ${current.color} flex items-center justify-center shadow-lg`}>
                       <Quote className="h-8 w-8 text-white" />
                     </div>
                   </div>
-
-                  {/* Rating */}
                   <div className="flex justify-center mb-6">
-                    {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+                    {[...Array(current.rating)].map((_, i) => (
                       <Star key={i} className="h-6 w-6 text-yellow-400 fill-current" />
                     ))}
                   </div>
-
-                  {/* Testimonial Text */}
                   <blockquote className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed italic">
-                    "{testimonials[currentIndex].text}"
+                    &ldquo;{current.text}&rdquo;
                   </blockquote>
-
-                  {/* Client Info */}
                   <div className="flex items-center justify-center space-x-4">
-                    <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${testimonials[currentIndex].color} flex items-center justify-center text-white font-bold text-xl shadow-lg`}>
-                      {testimonials[currentIndex].avatar}
+                    <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${current.color} flex items-center justify-center text-white font-bold text-xl shadow-lg`}>
+                      {current.avatar}
                     </div>
                     <div className="text-left">
-                      <h4 className="text-lg font-bold text-gray-900 dark:text-white">
-                        {testimonials[currentIndex].name}
-                      </h4>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        {testimonials[currentIndex].company}
-                      </p>
+                      <h4 className="text-lg font-bold text-gray-900 dark:text-white">{current.name}</h4>
+                      <p className="text-gray-600 dark:text-gray-400">{current.company}</p>
                     </div>
                   </div>
                 </div>
@@ -192,33 +88,21 @@ const Testimonios = () => {
             </AnimatePresence>
           </div>
 
-          {/* Dots Indicator */}
           <div className="flex justify-center mt-8 space-x-3">
-            {testimonials.map((_, index) => (
+            {testimonios.items.map((_, index) => (
               <button
                 key={index}
-                onClick={() => goToTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? 'bg-azul w-8'
-                    : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
+                onClick={() => setCurrentIndex(index)}
+                className={`h-3 rounded-full transition-all duration-300 ${
+                  index === currentIndex ? 'bg-azul w-8' : 'w-3 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
                 }`}
               />
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Stats */}
-        <motion.div
-          variants={itemVariants}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
-        >
-          {[
-            { number: '50+', label: 'Proyectos Completados' },
-            { number: '100%', label: 'Clientes Satisfechos' },
-            { number: '5+', label: 'Años de Experiencia' },
-            { number: '100%', label: 'Archivos Listos para Imprimir' }
-          ].map((stat, index) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+          {testimonios.stats.map((stat, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.8 }}
@@ -227,15 +111,11 @@ const Testimonios = () => {
               transition={{ delay: index * 0.1 }}
               className="text-center"
             >
-              <div className="text-3xl md:text-4xl font-bold text-azul dark:text-azul mb-2">
-                {stat.number}
-              </div>
-              <div className="text-gray-600 dark:text-gray-400 font-medium">
-                {stat.label}
-              </div>
+              <div className="text-3xl md:text-4xl font-bold text-azul dark:text-azul mb-2">{stat.number}</div>
+              <div className="text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

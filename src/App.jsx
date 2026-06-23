@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ContentProvider } from './context/ContentContext';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import SobreMi from './components/SobreMi';
@@ -8,10 +9,42 @@ import Servicios from './components/Servicios';
 import Testimonios from './components/Testimonios';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
+import AdminPanel from './pages/AdminPanel';
+
+function useHashRoute() {
+  const [hash, setHash] = useState(window.location.hash);
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  return hash;
+}
+
+function PortfolioSite({ darkMode, toggleDarkMode }) {
+  return (
+    <>
+      <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <main>
+        <HeroSection />
+        <SobreMi />
+        <Portafolio />
+        <Servicios />
+        <Testimonios />
+        <Contacto />
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const hash = useHashRoute();
+  const isAdmin = hash === '#/admin' || hash.startsWith('#/admin');
 
   useEffect(() => {
     // Check for saved dark mode preference
@@ -24,13 +57,14 @@ function App() {
       setDarkMode(prefersDark);
     }
 
-    // Simulate loading time
+    // Skip loading delay on admin panel
+    const delay = hash === '#/admin' || hash.startsWith('#/admin') ? 0 : 2000;
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, delay);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [hash]);
 
   useEffect(() => {
     // Save dark mode preference
@@ -48,8 +82,8 @@ function App() {
     setDarkMode(!darkMode);
   };
 
-  // Loading Screen
-  if (isLoading) {
+  // Loading Screen (skip on admin)
+  if (isLoading && !isAdmin) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
         <motion.div
@@ -75,28 +109,25 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={darkMode ? 'dark' : 'light'}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-          <main>
-            <HeroSection />
-            <SobreMi />
-            <Portafolio />
-            <Servicios />
-            <Testimonios />
-            <Contacto />
-          </main>
-          <Footer />
-        </motion.div>
-      </AnimatePresence>
-    </div>
+    <ContentProvider>
+      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+        {isAdmin ? (
+          <AdminPanel />
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={darkMode ? 'dark' : 'light'}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <PortfolioSite darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </div>
+    </ContentProvider>
   );
 }
 

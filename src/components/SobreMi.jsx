@@ -1,55 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Palette, 
-  PenTool, 
-  FileText,
-  Layers,
-  Printer
-} from 'lucide-react';
+import { Palette } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
+import { toolStyleMap } from '../lib/iconMap';
 
 const SobreMi = () => {
-  const tools = [
-    { name: 'Photoshop', icon: Palette, color: 'text-azul' },
-    { name: 'Illustrator', icon: PenTool, color: 'text-naranja' },
-    { name: 'InDesign', icon: FileText, color: 'text-verde' },
-    { name: 'Acrobat', icon: Layers, color: 'text-moradoOscuro' },
-    { name: 'Pre-prensa', icon: Printer, color: 'text-amarillo' },
-  ];
+  const { content } = useContent();
+  const { sobreMi } = content;
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.1 } },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
   };
 
   const toolVariants = {
     hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut",
-      },
-    },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: 'easeOut' } },
   };
 
   return (
@@ -62,95 +33,67 @@ const SobreMi = () => {
           viewport={{ once: true, amount: 0.3 }}
           className="grid lg:grid-cols-2 gap-12 items-center"
         >
-          {/* Left side - Photo and personal info */}
           <motion.div variants={itemVariants} className="text-center lg:text-left">
-            {/* Profile photo */}
             <div className="relative mb-8">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="w-64 h-64 mx-auto lg:mx-0 relative"
-              >
-                {/* Placeholder for profile photo */}
-                <div className="w-full h-full bg-gradient-to-br from-azul to-verde rounded-full flex items-center justify-center shadow-2xl">
-                  <span className="text-6xl font-bold text-white">G</span>
-                </div>
-                
-                {/* Decorative elements */}
+              <motion.div whileHover={{ scale: 1.05 }} className="w-64 h-64 mx-auto lg:mx-0 relative">
+                {sobreMi.profileImage ? (
+                  <img
+                    src={sobreMi.profileImage}
+                    alt="Foto de perfil"
+                    className="w-full h-full rounded-full object-cover shadow-2xl"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-azul to-verde rounded-full flex items-center justify-center shadow-2xl">
+                    <span className="text-6xl font-bold text-white">{sobreMi.profileInitial}</span>
+                  </div>
+                )}
                 <div className="absolute -top-4 -right-4 w-8 h-8 bg-verde rounded-full animate-pulse" />
                 <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-azul rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
               </motion.div>
             </div>
 
-            {/* Personal info */}
-            <motion.h2
-              variants={itemVariants}
-              className="text-3xl md:text-4xl font-bold font-display mb-6 text-gray-900 dark:text-white"
-            >
+            <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold font-display mb-6 text-gray-900 dark:text-white">
               Sobre <span className="text-gradient">Mí</span>
             </motion.h2>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed"
-            >
-              Soy un diseñador gráfico apasionado con más de 5 años de experiencia creando 
-              material impreso de alta calidad. Mi enfoque combina creatividad, 
-              funcionalidad y atención al detalle para entregar piezas que no solo 
-              se ven bien en pantalla, sino que también lucen impecables en la imprenta.
+            <motion.p variants={itemVariants} className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+              {sobreMi.paragraph1}
             </motion.p>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed"
-            >
-              Me especializo en folletos, catálogos, tarjetas de presentación, flyers, 
-              empaques y todo tipo de material publicitario para impresión. Cada proyecto 
-              es una oportunidad para crear piezas tangibles que conecten con la audiencia.
+            <motion.p variants={itemVariants} className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+              {sobreMi.paragraph2}
             </motion.p>
           </motion.div>
 
-          {/* Right side - Skills and tools */}
           <motion.div variants={itemVariants} className="space-y-8">
             <div>
               <h3 className="text-2xl font-bold font-display mb-6 text-gray-900 dark:text-white">
                 Herramientas y <span className="text-gradient">Destrezas</span>
               </h3>
-              
-              {/* Tools grid */}
+
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {tools.map((tool, index) => (
-                  <motion.div
-                    key={tool.name}
-                    variants={toolVariants}
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    className="flex flex-col items-center space-y-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-2xl hover:shadow-lg transition-all duration-300"
-                  >
-                    <tool.icon className={`h-12 w-12 ${tool.color}`} />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300 text-center">
-                      {tool.name}
-                    </span>
-                  </motion.div>
-                ))}
+                {sobreMi.tools.map((toolName) => {
+                  const style = toolStyleMap[toolName] || { icon: Palette, color: 'text-azul' };
+                  const ToolIcon = style.icon;
+                  return (
+                    <motion.div
+                      key={toolName}
+                      variants={toolVariants}
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="flex flex-col items-center space-y-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-2xl hover:shadow-lg transition-all duration-300"
+                    >
+                      <ToolIcon className={`h-12 w-12 ${style.color}`} />
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 text-center">{toolName}</span>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Additional skills */}
             <div className="space-y-4">
-              <h4 className="text-xl font-semibold text-gray-900 dark:text-white">
-                Habilidades Adicionales
-              </h4>
-              
+              <h4 className="text-xl font-semibold text-gray-900 dark:text-white">Habilidades Adicionales</h4>
               <div className="grid grid-cols-2 gap-4">
-                {[
-                  'Tipografía',
-                  'Composición',
-                  'Teoría del Color',
-                  'Maquetación',
-                  'Pre-prensa',
-                  'Sangrado y Márgenes',
-                  'Gestión de Proyectos',
-                  'Comunicación Visual'
-                ].map((skill, index) => (
+                {sobreMi.skills.map((skill, index) => (
                   <motion.div
                     key={skill}
                     initial={{ opacity: 0, x: -20 }}
