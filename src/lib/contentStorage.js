@@ -1,24 +1,90 @@
 import { defaultContent } from '../data/defaultContent';
 
 const STORAGE_KEY = 'portfolio_site_content';
+const API_URL = '/api/content';
 
-export function loadContent() {
+export function mergeWithDefaults(saved) {
+  const base = structuredClone(defaultContent);
+  if (!saved || typeof saved !== 'object') return base;
+
+  return {
+    ...base,
+    ...saved,
+    site: { ...base.site, ...(saved.site || {}) },
+    hero: { ...base.hero, ...(saved.hero || {}) },
+    sobreMi: { ...base.sobreMi, ...(saved.sobreMi || {}) },
+    portafolio: { ...base.portafolio, ...(saved.portafolio || {}) },
+    servicios: { ...base.servicios, ...(saved.servicios || {}) },
+    testimonios: { ...base.testimonios, ...(saved.testimonios || {}) },
+    contacto: { ...base.contacto, ...(saved.contacto || {}) },
+    footer: { ...base.footer, ...(saved.footer || {}) },
+  };
+}
+
+export function loadLocalContent() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return structuredClone(defaultContent);
-    return { ...structuredClone(defaultContent), ...JSON.parse(saved) };
+    return mergeWithDefaults(JSON.parse(saved));
   } catch {
     return structuredClone(defaultContent);
   }
 }
 
-export function saveContent(content) {
+export function saveLocalContent(content) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
 }
 
-export function resetContent() {
+export function clearLocalContent() {
   localStorage.removeItem(STORAGE_KEY);
   return structuredClone(defaultContent);
+}
+
+export async function fetchRemoteContent() {
+  try {
+    const res = await fetch(API_URL, { method: 'GET' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.content ? mergeWithDefaults(data.content) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function publishRemoteContent(content, credentials) {
+  const token = btoa(`${credentials.username}:${credentials.password}`);
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Basic ${token}`,
+    },
+    body: JSON.stringify({ content }),
+  });
+
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || `Error al publicar (${res.status})`);
+  }
+
+  return true;
+}
+
+export async function resetRemoteContent(credentials) {
+  const token = btoa(`${credentials.username}:${credentials.password}`);
+  const res = await fetch(API_URL, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Basic ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || `Error al restaurar (${res.status})`);
+  }
+
+  return true;
 }
 
 export function exportContent(content) {
@@ -37,7 +103,7 @@ export function importContent(file) {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        resolve({ ...structuredClone(defaultContent), ...parsed });
+        resolve(mergeWithDefaults(parsed));
       } catch {
         reject(new Error('Archivo JSON inválido'));
       }

@@ -82,15 +82,37 @@ function AdminLogin({ onLogin }) {
 }
 
 function AdminPanel() {
-  const { content, updateContent, updateSection, resetToDefault } = useContent();
+  const {
+    content,
+    updateContent,
+    updateSection,
+    resetToDefault,
+    publishContent,
+    isPublishing,
+    publishError,
+    hasUnpublishedChanges,
+    lastPublishedAt,
+  } = useContent();
   const [authed, setAuthed] = useState(isAuthenticated());
   const [tab, setTab] = useState('general');
-  const [saved, setSaved] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(false);
+  const [publishedOk, setPublishedOk] = useState(false);
   const [importError, setImportError] = useState('');
 
-  const flashSaved = () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+  const flashDraft = () => {
+    setDraftSaved(true);
+    setPublishedOk(false);
+    setTimeout(() => setDraftSaved(false), 2000);
+  };
+
+  const handlePublish = async () => {
+    try {
+      await publishContent();
+      setPublishedOk(true);
+      setTimeout(() => setPublishedOk(false), 4000);
+    } catch {
+      // publishError ya viene del contexto
+    }
   };
 
   const handleLogout = () => {
@@ -102,7 +124,7 @@ function AdminPanel() {
     try {
       const dataUrl = await compressImage(file);
       onDone(dataUrl);
-      flashSaved();
+      flashDraft();
     } catch {
       alert('Error al procesar la imagen. Intenta con un archivo más pequeño.');
     }
@@ -116,9 +138,24 @@ function AdminPanel() {
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div>
             <h1 className="font-bold text-gray-900 dark:text-white">Panel de Administración</h1>
-            {saved && <span className="text-xs text-green-600">✓ Cambios guardados</span>}
+            {publishedOk && <span className="text-xs text-green-600">✓ Publicado en el sitio en vivo</span>}
+            {!publishedOk && draftSaved && <span className="text-xs text-amber-600">Borrador local listo — pulsa Publicar</span>}
+            {!publishedOk && !draftSaved && hasUnpublishedChanges && (
+              <span className="text-xs text-amber-600">Hay cambios sin publicar</span>
+            )}
+            {!hasUnpublishedChanges && lastPublishedAt && !publishedOk && (
+              <span className="text-xs text-gray-500">Sitio actualizado</span>
+            )}
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={handlePublish}
+              disabled={isPublishing || !hasUnpublishedChanges}
+              className="flex items-center gap-1 text-sm bg-azul text-white px-3 py-2 rounded-lg hover:bg-azul/90 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Save className="h-4 w-4" />
+              {isPublishing ? 'Publicando...' : 'Publicar en el sitio'}
+            </button>
             <a href="#/" className="flex items-center gap-1 text-sm text-gray-600 hover:text-azul px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
               <Home className="h-4 w-4" /> Ver sitio
             </a>
@@ -127,6 +164,11 @@ function AdminPanel() {
             </button>
           </div>
         </div>
+        {publishError && (
+          <div className="max-w-6xl mx-auto px-4 pb-2">
+            <p className="text-sm text-red-600">{publishError}</p>
+          </div>
+        )}
         <div className="max-w-6xl mx-auto px-4 pb-2 flex gap-1 overflow-x-auto">
           {TABS.map((t) => (
             <button
@@ -146,16 +188,16 @@ function AdminPanel() {
         {tab === 'general' && (
           <Section title="Información general">
             <Field label="Nombre de marca">
-              <input className={inputClass} value={content.site.brandName} onChange={(e) => { updateSection('site', { brandName: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.site.brandName} onChange={(e) => { updateSection('site', { brandName: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Subtítulo de marca">
-              <input className={inputClass} value={content.site.brandSubtitle} onChange={(e) => { updateSection('site', { brandSubtitle: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.site.brandSubtitle} onChange={(e) => { updateSection('site', { brandSubtitle: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Título de la página">
-              <input className={inputClass} value={content.site.pageTitle} onChange={(e) => { updateSection('site', { pageTitle: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.site.pageTitle} onChange={(e) => { updateSection('site', { pageTitle: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Descripción SEO">
-              <textarea className={inputClass} rows={3} value={content.site.metaDescription} onChange={(e) => { updateSection('site', { metaDescription: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={3} value={content.site.metaDescription} onChange={(e) => { updateSection('site', { metaDescription: e.target.value }); flashDraft(); }} />
             </Field>
           </Section>
         )}
@@ -163,19 +205,19 @@ function AdminPanel() {
         {tab === 'hero' && (
           <Section title="Sección Hero">
             <Field label="Destacado 1 (azul)">
-              <input className={inputClass} value={content.hero.highlight1} onChange={(e) => { updateSection('hero', { highlight1: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.hero.highlight1} onChange={(e) => { updateSection('hero', { highlight1: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Destacado 2 (verde)">
-              <input className={inputClass} value={content.hero.highlight2} onChange={(e) => { updateSection('hero', { highlight2: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.hero.highlight2} onChange={(e) => { updateSection('hero', { highlight2: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Destacado 3 (naranja)">
-              <input className={inputClass} value={content.hero.highlight3} onChange={(e) => { updateSection('hero', { highlight3: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.hero.highlight3} onChange={(e) => { updateSection('hero', { highlight3: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Texto del botón">
-              <input className={inputClass} value={content.hero.ctaText} onChange={(e) => { updateSection('hero', { ctaText: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.hero.ctaText} onChange={(e) => { updateSection('hero', { ctaText: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Video de fondo (ruta)" hint="Ej: /videos/FondoPalmerasVideo.mp4">
-              <input className={inputClass} value={content.hero.videoSrc} onChange={(e) => { updateSection('hero', { videoSrc: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.hero.videoSrc} onChange={(e) => { updateSection('hero', { videoSrc: e.target.value }); flashDraft(); }} />
             </Field>
           </Section>
         )}
@@ -183,7 +225,7 @@ function AdminPanel() {
         {tab === 'sobreMi' && (
           <Section title="Sobre Mí">
             <Field label="Inicial del perfil (si no hay foto)">
-              <input className={inputClass} maxLength={2} value={content.sobreMi.profileInitial} onChange={(e) => { updateSection('sobreMi', { profileInitial: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} maxLength={2} value={content.sobreMi.profileInitial} onChange={(e) => { updateSection('sobreMi', { profileInitial: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Foto de perfil">
               {content.sobreMi.profileImage && (
@@ -194,20 +236,20 @@ function AdminPanel() {
                 if (file) handleImageUpload(file, (img) => { updateSection('sobreMi', { profileImage: img }); });
               }} />
               {content.sobreMi.profileImage && (
-                <button className="text-xs text-red-500 mt-1" onClick={() => { updateSection('sobreMi', { profileImage: '' }); flashSaved(); }}>Quitar foto</button>
+                <button className="text-xs text-red-500 mt-1" onClick={() => { updateSection('sobreMi', { profileImage: '' }); flashDraft(); }}>Quitar foto</button>
               )}
             </Field>
             <Field label="Párrafo 1">
-              <textarea className={inputClass} rows={4} value={content.sobreMi.paragraph1} onChange={(e) => { updateSection('sobreMi', { paragraph1: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={4} value={content.sobreMi.paragraph1} onChange={(e) => { updateSection('sobreMi', { paragraph1: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Párrafo 2">
-              <textarea className={inputClass} rows={4} value={content.sobreMi.paragraph2} onChange={(e) => { updateSection('sobreMi', { paragraph2: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={4} value={content.sobreMi.paragraph2} onChange={(e) => { updateSection('sobreMi', { paragraph2: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Herramientas (una por línea)">
-              <textarea className={inputClass} rows={5} value={content.sobreMi.tools.join('\n')} onChange={(e) => { updateSection('sobreMi', { tools: e.target.value.split('\n').filter(Boolean) }); flashSaved(); }} />
+              <textarea className={inputClass} rows={5} value={content.sobreMi.tools.join('\n')} onChange={(e) => { updateSection('sobreMi', { tools: e.target.value.split('\n').filter(Boolean) }); flashDraft(); }} />
             </Field>
             <Field label="Habilidades (una por línea)">
-              <textarea className={inputClass} rows={5} value={content.sobreMi.skills.join('\n')} onChange={(e) => { updateSection('sobreMi', { skills: e.target.value.split('\n').filter(Boolean) }); flashSaved(); }} />
+              <textarea className={inputClass} rows={5} value={content.sobreMi.skills.join('\n')} onChange={(e) => { updateSection('sobreMi', { skills: e.target.value.split('\n').filter(Boolean) }); flashDraft(); }} />
             </Field>
           </Section>
         )}
@@ -215,10 +257,10 @@ function AdminPanel() {
         {tab === 'portafolio' && (
           <Section title="Portafolio">
             <Field label="Subtítulo de la sección">
-              <textarea className={inputClass} rows={2} value={content.portafolio.subtitle} onChange={(e) => { updateSection('portafolio', { subtitle: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={2} value={content.portafolio.subtitle} onChange={(e) => { updateSection('portafolio', { subtitle: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Categorías (una por línea, la primera debe ser 'Todos')">
-              <textarea className={inputClass} rows={4} value={content.portafolio.categories.join('\n')} onChange={(e) => { updateSection('portafolio', { categories: e.target.value.split('\n').filter(Boolean) }); flashSaved(); }} />
+              <textarea className={inputClass} rows={4} value={content.portafolio.categories.join('\n')} onChange={(e) => { updateSection('portafolio', { categories: e.target.value.split('\n').filter(Boolean) }); flashDraft(); }} />
             </Field>
             <div className="flex justify-between items-center pt-4">
               <h3 className="font-semibold text-gray-900 dark:text-white">Proyectos ({content.portafolio.projects.length})</h3>
@@ -229,7 +271,7 @@ function AdminPanel() {
                   updateSection('portafolio', {
                     projects: [...content.portafolio.projects, { id: newId, title: 'Nuevo proyecto', category: 'Folletos', description: '', image: '', tags: [] }],
                   });
-                  flashSaved();
+                  flashDraft();
                 }}
               >
                 <Plus className="h-4 w-4" /> Agregar
@@ -244,7 +286,7 @@ function AdminPanel() {
                     onClick={() => {
                       if (confirm('¿Eliminar este proyecto?')) {
                         updateSection('portafolio', { projects: content.portafolio.projects.filter((_, i) => i !== idx) });
-                        flashSaved();
+                        flashDraft();
                       }
                     }}
                   >
@@ -257,7 +299,7 @@ function AdminPanel() {
                     const projects = [...content.portafolio.projects];
                     projects[idx] = { ...project, title: e.target.value };
                     updateSection('portafolio', { projects });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Categoría">
@@ -265,7 +307,7 @@ function AdminPanel() {
                     const projects = [...content.portafolio.projects];
                     projects[idx] = { ...project, category: e.target.value };
                     updateSection('portafolio', { projects });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Descripción">
@@ -273,7 +315,7 @@ function AdminPanel() {
                     const projects = [...content.portafolio.projects];
                     projects[idx] = { ...project, description: e.target.value };
                     updateSection('portafolio', { projects });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Etiquetas (separadas por coma)">
@@ -281,7 +323,7 @@ function AdminPanel() {
                     const projects = [...content.portafolio.projects];
                     projects[idx] = { ...project, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) };
                     updateSection('portafolio', { projects });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Imagen">
@@ -297,7 +339,7 @@ function AdminPanel() {
                     const projects = [...content.portafolio.projects];
                     projects[idx] = { ...project, image: e.target.value };
                     updateSection('portafolio', { projects });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
               </div>
@@ -308,16 +350,16 @@ function AdminPanel() {
         {tab === 'servicios' && (
           <Section title="Servicios">
             <Field label="Subtítulo">
-              <textarea className={inputClass} rows={2} value={content.servicios.subtitle} onChange={(e) => { updateSection('servicios', { subtitle: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={2} value={content.servicios.subtitle} onChange={(e) => { updateSection('servicios', { subtitle: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Título CTA">
-              <input className={inputClass} value={content.servicios.ctaTitle} onChange={(e) => { updateSection('servicios', { ctaTitle: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.servicios.ctaTitle} onChange={(e) => { updateSection('servicios', { ctaTitle: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Texto CTA">
-              <textarea className={inputClass} rows={2} value={content.servicios.ctaText} onChange={(e) => { updateSection('servicios', { ctaText: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={2} value={content.servicios.ctaText} onChange={(e) => { updateSection('servicios', { ctaText: e.target.value }); flashDraft(); }} />
             </Field>
             <Field label="Botón CTA">
-              <input className={inputClass} value={content.servicios.ctaButton} onChange={(e) => { updateSection('servicios', { ctaButton: e.target.value }); flashSaved(); }} />
+              <input className={inputClass} value={content.servicios.ctaButton} onChange={(e) => { updateSection('servicios', { ctaButton: e.target.value }); flashDraft(); }} />
             </Field>
             {content.servicios.services.map((service, idx) => (
               <div key={service.id} className="border border-gray-200 dark:border-gray-700 rounded-xl p-4 space-y-3 bg-gray-50 dark:bg-gray-800/50">
@@ -326,7 +368,7 @@ function AdminPanel() {
                     const services = [...content.servicios.services];
                     services[idx] = { ...service, title: e.target.value };
                     updateSection('servicios', { services });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Descripción">
@@ -334,7 +376,7 @@ function AdminPanel() {
                     const services = [...content.servicios.services];
                     services[idx] = { ...service, description: e.target.value };
                     updateSection('servicios', { services });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
                 <Field label="Ícono">
@@ -342,7 +384,7 @@ function AdminPanel() {
                     const services = [...content.servicios.services];
                     services[idx] = { ...service, icon: e.target.value };
                     updateSection('servicios', { services });
-                    flashSaved();
+                    flashDraft();
                   }}>
                     {serviceIconOptions.map((icon) => <option key={icon} value={icon}>{icon}</option>)}
                   </select>
@@ -352,7 +394,7 @@ function AdminPanel() {
                     const services = [...content.servicios.services];
                     services[idx] = { ...service, features: e.target.value.split(',').map((f) => f.trim()).filter(Boolean) };
                     updateSection('servicios', { services });
-                    flashSaved();
+                    flashDraft();
                   }} />
                 </Field>
               </div>
@@ -363,7 +405,7 @@ function AdminPanel() {
         {tab === 'testimonios' && (
           <Section title="Testimonios">
             <Field label="Subtítulo">
-              <textarea className={inputClass} rows={2} value={content.testimonios.subtitle} onChange={(e) => { updateSection('testimonios', { subtitle: e.target.value }); flashSaved(); }} />
+              <textarea className={inputClass} rows={2} value={content.testimonios.subtitle} onChange={(e) => { updateSection('testimonios', { subtitle: e.target.value }); flashDraft(); }} />
             </Field>
             {content.testimonios.items.map((item, idx) => (
               <div key={item.id} className="border border-gray-200 dark:border-gray-700 rounded-xl p-4 space-y-3 bg-gray-50 dark:bg-gray-800/50">
@@ -372,25 +414,25 @@ function AdminPanel() {
                   <button className="text-red-500" onClick={() => {
                     if (confirm('¿Eliminar testimonio?')) {
                       updateSection('testimonios', { items: content.testimonios.items.filter((_, i) => i !== idx) });
-                      flashSaved();
+                      flashDraft();
                     }
                   }}><Trash2 className="h-4 w-4" /></button>
                 </div>
                 <Field label="Nombre"><input className={inputClass} value={item.name} onChange={(e) => {
                   const items = [...content.testimonios.items]; items[idx] = { ...item, name: e.target.value };
-                  updateSection('testimonios', { items }); flashSaved();
+                  updateSection('testimonios', { items }); flashDraft();
                 }} /></Field>
                 <Field label="Empresa / Cargo"><input className={inputClass} value={item.company} onChange={(e) => {
                   const items = [...content.testimonios.items]; items[idx] = { ...item, company: e.target.value };
-                  updateSection('testimonios', { items }); flashSaved();
+                  updateSection('testimonios', { items }); flashDraft();
                 }} /></Field>
                 <Field label="Iniciales avatar"><input className={inputClass} maxLength={3} value={item.avatar} onChange={(e) => {
                   const items = [...content.testimonios.items]; items[idx] = { ...item, avatar: e.target.value };
-                  updateSection('testimonios', { items }); flashSaved();
+                  updateSection('testimonios', { items }); flashDraft();
                 }} /></Field>
                 <Field label="Texto"><textarea className={inputClass} rows={3} value={item.text} onChange={(e) => {
                   const items = [...content.testimonios.items]; items[idx] = { ...item, text: e.target.value };
-                  updateSection('testimonios', { items }); flashSaved();
+                  updateSection('testimonios', { items }); flashDraft();
                 }} /></Field>
               </div>
             ))}
@@ -399,18 +441,18 @@ function AdminPanel() {
               updateSection('testimonios', {
                 items: [...content.testimonios.items, { id: newId, name: '', company: '', avatar: 'XX', rating: 5, text: '', color: 'from-blue-500 to-blue-600' }],
               });
-              flashSaved();
+              flashDraft();
             }}><Plus className="h-4 w-4" /> Agregar testimonio</button>
             <h3 className="font-semibold pt-4">Estadísticas</h3>
             {content.testimonios.stats.map((stat, idx) => (
               <div key={idx} className="grid grid-cols-2 gap-3">
                 <Field label="Número"><input className={inputClass} value={stat.number} onChange={(e) => {
                   const stats = [...content.testimonios.stats]; stats[idx] = { ...stat, number: e.target.value };
-                  updateSection('testimonios', { stats }); flashSaved();
+                  updateSection('testimonios', { stats }); flashDraft();
                 }} /></Field>
                 <Field label="Etiqueta"><input className={inputClass} value={stat.label} onChange={(e) => {
                   const stats = [...content.testimonios.stats]; stats[idx] = { ...stat, label: e.target.value };
-                  updateSection('testimonios', { stats }); flashSaved();
+                  updateSection('testimonios', { stats }); flashDraft();
                 }} /></Field>
               </div>
             ))}
@@ -419,22 +461,22 @@ function AdminPanel() {
 
         {tab === 'contacto' && (
           <Section title="Contacto">
-            <Field label="Subtítulo"><textarea className={inputClass} rows={2} value={content.contacto.subtitle} onChange={(e) => { updateSection('contacto', { subtitle: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Texto informativo"><textarea className={inputClass} rows={3} value={content.contacto.infoText} onChange={(e) => { updateSection('contacto', { infoText: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Email"><input className={inputClass} value={content.contacto.email} onChange={(e) => { updateSection('contacto', { email: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Teléfono"><input className={inputClass} value={content.contacto.phone} onChange={(e) => { updateSection('contacto', { phone: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Ubicación"><input className={inputClass} value={content.contacto.location} onChange={(e) => { updateSection('contacto', { location: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Placeholder del formulario"><input className={inputClass} value={content.contacto.formPlaceholder} onChange={(e) => { updateSection('contacto', { formPlaceholder: e.target.value }); flashSaved(); }} /></Field>
+            <Field label="Subtítulo"><textarea className={inputClass} rows={2} value={content.contacto.subtitle} onChange={(e) => { updateSection('contacto', { subtitle: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Texto informativo"><textarea className={inputClass} rows={3} value={content.contacto.infoText} onChange={(e) => { updateSection('contacto', { infoText: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Email"><input className={inputClass} value={content.contacto.email} onChange={(e) => { updateSection('contacto', { email: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Teléfono"><input className={inputClass} value={content.contacto.phone} onChange={(e) => { updateSection('contacto', { phone: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Ubicación"><input className={inputClass} value={content.contacto.location} onChange={(e) => { updateSection('contacto', { location: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Placeholder del formulario"><input className={inputClass} value={content.contacto.formPlaceholder} onChange={(e) => { updateSection('contacto', { formPlaceholder: e.target.value }); flashDraft(); }} /></Field>
             <h3 className="font-semibold pt-2">Redes sociales</h3>
             {content.contacto.socialLinks.map((social, idx) => (
               <div key={idx} className="grid grid-cols-2 gap-3">
                 <Field label="Nombre"><input className={inputClass} value={social.name} onChange={(e) => {
                   const socialLinks = [...content.contacto.socialLinks]; socialLinks[idx] = { ...social, name: e.target.value };
-                  updateSection('contacto', { socialLinks }); flashSaved();
+                  updateSection('contacto', { socialLinks }); flashDraft();
                 }} /></Field>
                 <Field label="URL"><input className={inputClass} value={social.url} onChange={(e) => {
                   const socialLinks = [...content.contacto.socialLinks]; socialLinks[idx] = { ...social, url: e.target.value };
-                  updateSection('contacto', { socialLinks }); flashSaved();
+                  updateSection('contacto', { socialLinks }); flashDraft();
                 }} /></Field>
               </div>
             ))}
@@ -443,19 +485,19 @@ function AdminPanel() {
 
         {tab === 'footer' && (
           <Section title="Footer">
-            <Field label="Descripción"><textarea className={inputClass} rows={3} value={content.footer.description} onChange={(e) => { updateSection('footer', { description: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Título newsletter"><input className={inputClass} value={content.footer.newsletterTitle} onChange={(e) => { updateSection('footer', { newsletterTitle: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Texto newsletter"><textarea className={inputClass} rows={2} value={content.footer.newsletterText} onChange={(e) => { updateSection('footer', { newsletterText: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Email"><input className={inputClass} value={content.footer.email} onChange={(e) => { updateSection('footer', { email: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Teléfono"><input className={inputClass} value={content.footer.phone} onChange={(e) => { updateSection('footer', { phone: e.target.value }); flashSaved(); }} /></Field>
-            <Field label="Ubicación"><input className={inputClass} value={content.footer.location} onChange={(e) => { updateSection('footer', { location: e.target.value }); flashSaved(); }} /></Field>
+            <Field label="Descripción"><textarea className={inputClass} rows={3} value={content.footer.description} onChange={(e) => { updateSection('footer', { description: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Título newsletter"><input className={inputClass} value={content.footer.newsletterTitle} onChange={(e) => { updateSection('footer', { newsletterTitle: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Texto newsletter"><textarea className={inputClass} rows={2} value={content.footer.newsletterText} onChange={(e) => { updateSection('footer', { newsletterText: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Email"><input className={inputClass} value={content.footer.email} onChange={(e) => { updateSection('footer', { email: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Teléfono"><input className={inputClass} value={content.footer.phone} onChange={(e) => { updateSection('footer', { phone: e.target.value }); flashDraft(); }} /></Field>
+            <Field label="Ubicación"><input className={inputClass} value={content.footer.location} onChange={(e) => { updateSection('footer', { location: e.target.value }); flashDraft(); }} /></Field>
           </Section>
         )}
 
         {tab === 'respaldo' && (
           <Section title="Respaldo y restauración">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Los cambios se guardan automáticamente en este navegador. Usa exportar/importar para mover tu contenido a otro dispositivo o hacer respaldos.
+              Editar crea un borrador. Para que todos los visitantes lo vean, pulsa <strong>Publicar en el sitio</strong>. También puedes exportar/importar un JSON de respaldo.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button onClick={() => { exportContent(content); }} className="flex items-center gap-2 bg-azul text-white px-4 py-2 rounded-xl text-sm">
@@ -470,24 +512,24 @@ function AdminPanel() {
                     const imported = await importContent(file);
                     updateContent(imported);
                     setImportError('');
-                    flashSaved();
+                    flashDraft();
                   } catch (err) {
                     setImportError(err.message);
                   }
                 }} />
               </label>
-              <button onClick={() => {
-                if (confirm('¿Restaurar todo al contenido original? Se perderán los cambios guardados.')) {
-                  resetToDefault();
-                  flashSaved();
+              <button onClick={async () => {
+                if (confirm('¿Restaurar todo al contenido original en el sitio en vivo?')) {
+                  await resetToDefault();
+                  setPublishedOk(true);
                 }
               }} className="flex items-center gap-2 bg-red-100 text-red-700 px-4 py-2 rounded-xl text-sm">
                 <RotateCcw className="h-4 w-4" /> Restaurar original
               </button>
             </div>
             {importError && <p className="text-red-500 text-sm">{importError}</p>}
-            <div className="mt-4 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl text-sm text-yellow-800 dark:text-yellow-200">
-              <strong>Nota:</strong> Este panel es solo frontend. Los cambios se ven en el navegador donde editas. Para que todos los visitantes vean los mismos cambios, exporta el JSON y pide a quien administre el sitio que lo incorpore, o edita siempre desde el mismo navegador.
+            <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-sm text-blue-800 dark:text-blue-200">
+              <strong>Cómo funciona:</strong> al editar se guarda un borrador. Al pulsar <strong>Publicar en el sitio</strong>, el contenido se guarda en Netlify y todos los visitantes lo verán al recargar.
             </div>
           </Section>
         )}
